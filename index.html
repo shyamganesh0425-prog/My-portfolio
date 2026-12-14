@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shyam Ganesh K | ML & Generative AI Engineer</title>
+  <meta name="description" content="Portfolio of Shyam Ganesh K — Machine Learning / Generative AI Engineer specializing in RAG pipelines, LLMs, and ML model deployment." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0a0e17;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2332;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+      --border: #1e293b;
+      --radius: 14px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; transition: 0.2s; }
+    a:hover { color: #7dd3fc; }
+    img { max-width: 100%; }
+
+    /* ---------- NAVBAR ---------- */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 6%;
+      background: rgba(10, 14, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--text-dim); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    @media (max-width: 700px) { .nav-links { display: none; } }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 6% 80px;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(56,189,248,0.12), transparent 55%),
+        radial-gradient(ellipse at 80% 100%, rgba(129,140,248,0.10), transparent 55%);
+    }
+    .hero-badge {
+      display: inline-block; align-self: flex-start;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.3);
+      color: var(--accent); font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800; letter-spacing: -2px; line-height: 1.1;
+      max-width: 900px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-dim); max-width: 640px; margin-top: 24px;
+    }
+    .hero-cta { display: flex; gap: 14px; margin-top: 38px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; transition: 0.25s;
+    }
+    .btn-primary {
+      background: var(--accent); color: #04121f;
+    }
+    .btn-primary:hover { background: #7dd3fc; color: #04121f; transform: translateY(-2px); }
+    .btn-ghost {
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 90px 6%; max-width: 1150px; margin: auto; }
+    .section-label {
+      color: var(--accent); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    h2.section-title {
+      font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 40px;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about-text { max-width: 780px; color: var(--text-dim); font-size: 1.05rem; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+
+    /* ---------- SKILLS ---------- */
+    .skill-group { margin-bottom: 30px; }
+    .skill-group h3 {
+      font-size: 0.95rem; font-weight: 600; color: var(--accent);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .skill-group h3::before {
+      content: ''; width: 4px; height: 18px; border-radius: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 8px 16px; border-radius: 999px; font-size: 0.85rem;
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-dim); transition: 0.2s;
+    }
+    .chip:hover {
+      border-color: var(--accent); color: var(--text);
+      background: var(--bg-card-hover); transform: translateY(-2px);
+    }
+
+    /* ---------- PROJECTS ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform: scaleX(0); transform-origin: left; transition: 0.35s;
+    }
+    .project-card:hover { border-color: #2d3b4f; background: var(--bg-card-hover); transform: translateY(-4px); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; }
+    .project-card ul { list-style: none; margin-top: 14px; }
+    .project-card ul li {
+      position: relative; padding-left: 20px;
+      color: var(--text-dim); font-size: 0.9rem; margin-bottom: 8px;
+    }
+    .project-card ul li::before {
+      content: '▸'; position: absolute; left: 0; color: var(--accent);
+    }
+    .project-stack {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .project-stack span {
+      font-size: 0.72rem; font-weight: 600; color: var(--accent);
+      background: rgba(56,189,248,0.08); padding: 4px 10px; border-radius: 6px;
+    }
+
+    /* ---------- EDUCATION ---------- */
+    .edu-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .edu-icon {
+      min-width: 52px; height: 52px; border-radius: 12px;
+      background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25);
+      display: grid; place-items: center; font-size: 1.5rem;
+    }
+    .edu-card h3 { font-size: 1.05rem; font-weight: 700; }
+    .edu-card .meta { color: var(--text-dim); font-size: 0.9rem; margin-top: 4px; }
+    .edu-card .period {
+      display: inline-block; margin-top: 12px; font-size: 0.78rem; font-weight: 600;
+      color: var(--accent); background: rgba(56,189,248,0.08);
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .cert { margin-top: 16px; }
+
+    /* ---------- CONTACT ---------- */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(129,140,248,0.06));
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 50px 40px; text-align: center;
+    }
+    .contact-box h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 14px; letter-spacing: -1px; }
+    .contact-box p { color: var(--text-dim); max-width: 500px; margin: 0 auto 32px; }
+    .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center; padding: 40px 6%;
+      border-top: 1px solid var(--border);
+      color: #64748b; font-size: 0.85rem;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Shyam<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="hero-badge">● Open to Opportunities · 2026 Graduate</span>
+    <h1>Hi, I'm Shyam Ganesh K —<br /><span class="grad">ML & Generative AI Engineer</span></h1>
+    <p class="sub">
+      B.E. ECE graduate building practical AI solutions — from RAG pipelines and LLM-powered
+      assistants to production-ready machine learning models.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Turning Data into Intelligent Solutions</h2>
+    <p class="about-text">
+      Recent <strong>B.E. Electronics and Communication Engineering</strong> graduate (2026) with a strong
+      foundation in machine learning and generative AI. I enjoy building end-to-end AI applications —
+      from data analysis and model building to <strong>LLM-based applications</strong> and deployment.
+      My focus is on delivering <strong>practical, data-driven solutions</strong> that solve real problems,
+      whether it's fraud detection, resume screening, or document-aware chatbots powered by RAG.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <p class="section-label">Technical Skills</p>
+    <h2 class="section-title">My Toolbox</h2>
+
+    <div class="skill-group">
+      <h3>Languages & Frameworks</h3>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Git</span>
+        <span class="chip">GitHub</span><span class="chip">Streamlit</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Generative AI / LLM</h3>
+      <div class="chips">
+        <span class="chip">RAG Pipelines</span><span class="chip">LangChain</span>
+        <span class="chip">OpenAI GPT</span><span class="chip">Gemini</span>
+        <span class="chip">Hugging Face Transformers</span><span class="chip">Vector Search</span>
+        <span class="chip">Ollama (Local LLM)</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Machine Learning</h3>
+      <div class="chips">
+        <span class="chip">Regression</span><span class="chip">Classification</span>
+        <span class="chip">Decision Trees</span><span class="chip">Random Forest</span>
+        <span class="chip">K-Means Clustering</span><span class="chip">Feature Engineering</span>
+        <span class="chip">EDA</span><span class="chip">ML Pipelines</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Databases</h3>
+      <div class="chips">
+        <span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+        <span class="chip">Qdrant</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Tools & Libraries</h3>
+      <div class="chips">
+        <span class="chip">Pandas</span><span class="chip">NumPy</span>
+        <span class="chip">Scikit-learn</span><span class="chip">NLP</span>
+        <span class="chip">Matplotlib</span><span class="chip">VS Code</span>
+        <span class="chip">Jupyter Notebook</span><span class="chip">Google Colab</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+
+      <article class="project-card">
+        <h3>Credit Card Fraud Detection</h3>
+        <ul>
+          <li>Built fraud detection model on 284,807 transactions (0.17% fraud) with class weighting and stratified split.</li>
+          <li>Compared Logistic Regression (92% recall) vs Random Forest (91% precision, 84% F1, 0.957 ROC-AUC).</li>
+          <li>Deployed Streamlit app showing fraud predictions with probability scores.</li>
+        </ul>
+        <div class="project-stack">
+          <span>Python</span><span>Scikit-learn</span><span>Pandas</span>
+          <span>Streamlit</span><span>Joblib</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h3>AI Resume Screening & Job Matching</h3>
+        <ul>
+          <li>Streamlit app to compare resumes with job descriptions.</li>
+          <li>TF-IDF feature extraction + KNN classification for suitability.</li>
+          <li>PDF text extraction with keyword match %, matched & missing keywords.</li>
+        </ul>
+        <div class="project-stack">
+          <span>Python</span><span>TF-IDF</span><span>KNN</span>
+          <span>Scikit-learn</span><span>PyPDF</span><span>Streamlit</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h3>PDF-Based RAG Assistant</h3>
+        <ul>
+          <li>Upload PDFs and ask questions — answers grounded in document content.</li>
+          <li>FastEmbed embeddings + Qdrant vector store for retrieval.</li>
+          <li>Google Gemini API generates context-based answers; chat history saved to PostgreSQL.</li>
+        </ul>
+        <div class="project-stack">
+          <span>RAG</span><span>Gemini API</span><span>FastEmbed</span>
+          <span>Qdrant</span><span>PostgreSQL</span><span>Streamlit</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h3>AI Chatbot with Conversation Memory</h3>
+        <ul>
+          <li>Conversational chatbot built with Google Gemini API & GenAI SDK.</li>
+          <li>Maintains conversation history for context-aware multi-turn replies.</li>
+        </ul>
+        <div class="project-stack">
+          <span>Python</span><span>Gemini API</span><span>Google GenAI SDK</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="reveal">
+    <p class="section-label">Education & Certifications</p>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <h3>Akshaya College of Engineering and Technology</h3>
+        <p class="meta">B.E. Electronics and Communication Engineering · Coimbatore</p>
+        <span class="period">Nov 2022 – Mar 2026</span>
+        <p class="cert"><strong>Certification:</strong> Generative AI Course — TechPanda</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="contact-box">
+      <h2>Let's Build Something Intelligent</h2>
+      <p>I'm actively looking for Machine Learning / Generative AI Engineer roles. Feel free to reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:shyamganesh250604@gmail.com" class="btn btn-primary">✉ Email Me</a>
+        <a href="tel:+916374159513" class="btn btn-ghost">📞 Call</a>
+        <a href= https://www.linkedin.com/in/shyam-ganesh-k-08bb46328
+        <a href=https://github.com/shyamganesh0425-prog
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Shyam Ganesh K · Built with ❤️ and a lot of Python
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
